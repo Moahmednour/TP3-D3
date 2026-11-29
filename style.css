@@ -1,0 +1,350 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f6f8fb;
+  color: #243247;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+  max-width: 1180px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+/* En-tête */
+
+.topbar {
+  background: white;
+  border-bottom: 1px solid #dfe5ed;
+}
+
+.topbar-content {
+  min-height: 65px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  color: #657185;
+}
+
+.topbar strong {
+  color: #204e7b;
+  font-size: 16px;
+}
+
+/* Introduction */
+
+.introduction {
+  padding: 40px 0 28px;
+}
+
+.subtitle {
+  color: #27629b;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: 32px;
+  margin: 10px 0 12px;
+}
+
+.introduction > p:last-child {
+  color: #647184;
+  line-height: 1.6;
+  margin: 0;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+/* Carte et informations */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 285px;
+  gap: 18px;
+}
+
+.map-panel,
+.information,
+.timeline {
+  background: white;
+  border: 1px solid #dfe5ed;
+  border-radius: 8px;
+}
+
+.map-panel {
+  padding: 22px;
+}
+
+.panel-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#map-year {
+  color: #27629b;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Fond de carte */
+
+.map-container {
+  position: relative;
+}
+
+#map {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+#message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  margin: 0;
+  text-align: center;
+  color: #647184;
+  font-size: 13px;
+}
+
+.department {
+  stroke: white;
+  stroke-width: 0.8;
+  cursor: pointer;
+}
+
+.department:hover {
+  stroke: #173859;
+  stroke-width: 2;
+}
+
+/* Légende */
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+}
+
+.legend > span {
+  white-space: nowrap;
+}
+
+.color-scale {
+  height: 12px;
+  flex: 1;
+  border-radius: 3px;
+  background: linear-gradient(
+    to right,
+    #f7fbff,
+    #c6dbef,
+    #6baed6,
+    #2171b5,
+    #08306b
+  );
+}
+
+.legend-note {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: #657185;
+}
+
+.empty-square {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 6px;
+  background: #e5e9ee;
+  border: 1px solid #ccd4dc;
+}
+
+/* Panneau de droite */
+
+.information {
+  padding: 22px;
+}
+
+.stat {
+  padding: 25px 0;
+  border-bottom: 1px solid #e9edf2;
+}
+
+.stat span {
+  display: block;
+  font-size: 13px;
+  color: #647184;
+}
+
+.stat strong {
+  display: block;
+  font-size: 29px;
+  color: #204e7b;
+  margin: 9px 0 4px;
+}
+
+.stat small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #778398;
+}
+
+.help {
+  margin-top: 27px;
+}
+
+.help h3 {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.help p {
+  color: #647184;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Curseur temporel */
+
+.timeline {
+  margin-top: 18px;
+  padding: 22px 26px;
+}
+
+.timeline-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.timeline-title p {
+  font-size: 14px;
+  margin: 0;
+}
+
+.timeline-title strong {
+  color: #27629b;
+}
+
+#slider {
+  display: block;
+  width: 100%;
+  margin: 28px 0 12px;
+  accent-color: #27629b;
+  cursor: pointer;
+}
+
+.years {
+  display: flex;
+  justify-content: space-between;
+  color: #667388;
+  font-size: 12px;
+}
+
+/* Info-bulle */
+
+.tooltip {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  background: #243247;
+  color: white;
+  padding: 10px 13px;
+  border-radius: 5px;
+  font-size: 13px;
+  line-height: 1.7;
+  box-shadow: 0 4px 14px #14253a26;
+}
+
+/* Sources */
+
+footer {
+  padding: 22px 0 30px;
+  font-size: 12px;
+  color: #778398;
+}
+
+footer a {
+  color: #27629b;
+}
+
+/* Adaptation aux petits écrans */
+
+@media (max-width: 850px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .information {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .information h2,
+  .information .help {
+    grid-column: 1 / -1;
+  }
+
+  .stat {
+    padding: 12px 0;
+  }
+}
+
+@media (max-width: 550px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .topbar-content {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .introduction {
+    padding-top: 28px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  .map-panel,
+  .information,
+  .timeline {
+    padding: 15px;
+  }
+
+  .information {
+    grid-template-columns: 1fr;
+  }
+
+  .years {
+    font-size: 10px;
+  }
+
+  .timeline-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
