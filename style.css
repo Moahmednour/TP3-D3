@@ -202,21 +202,6 @@ h2 {
   color: #778398;
 }
 
-.help {
-  margin-top: 27px;
-}
-
-.help h3 {
-  font-size: 14px;
-  margin-bottom: 8px;
-}
-
-.help p {
-  color: #647184;
-  font-size: 13px;
-  line-height: 1.7;
-}
-
 /* Curseur temporel */
 
 .timeline {
@@ -296,7 +281,7 @@ footer a {
   }
 
   .information h2,
-  .information .help {
+  .information  {
     grid-column: 1 / -1;
   }
 
