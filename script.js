@@ -17,10 +17,6 @@ const path = d3.geoPath().projection(projection);
 
 const color = d3.scaleSequential(d3.interpolateBlues);
 
-
-// Mettre les codes de département au même format
-// Par exemple : 1 devient 01, mais 2A et 2B restent inchangés
-
 function codeDepartement(code) {
   const texte = String(code ?? "").trim().toUpperCase();
 
