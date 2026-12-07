@@ -4,48 +4,106 @@
 
 body {
   margin: 0;
-  background: #f6f8fb;
-  color: #243247;
-  font-family: Arial, Helvetica, sans-serif;
+  background: white;
+  color: #1c2b3a;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
 }
 
 .container {
-  max-width: 960px;
+  max-width: 720px;
   margin: auto;
-  padding: 24px;
+  padding: 0 24px 32px;
 }
 
-h2 {
-  font-size: 18px;
+/* En-tête */
+
+.header {
+  text-align: center;
+}
+
+.header h1 {
+  margin: 0 0 6px;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.header p {
   margin: 0;
+  font-size: 15px;
+  color: #4a5666;
 }
 
-/* Panneaux */
+/* Curseur temporel */
 
-.map-panel,
 .timeline {
-  background: white;
-  border: 1px solid #dfe5ed;
-  border-radius: 8px;
-  padding: 22px;
+  max-width: 520px;
+  margin: 28px auto 0;
 }
 
-.panel-title {
+.year-label {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.year-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #08519c;
+  color: white;
+  font-weight: 700;
+}
+
+#slider {
+  --progress: 0%;
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin: 0 0 12px;
+  border-radius: 999px;
+  border: 1px solid #c8ced6;
+  background: linear-gradient(
+    to right,
+    #08519c var(--progress),
+    #e6e9ed var(--progress)
+  );
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+#slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: none;
+  background: #08519c;
+}
+
+#slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: none;
+  background: #08519c;
+}
+
+.years {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-}
-
-#map-year {
-  color: #27629b;
-  font-size: 22px;
-  font-weight: bold;
+  color: #4a5666;
+  font-size: 12px;
 }
 
 /* Carte */
 
 .map-container {
   position: relative;
+  margin-top: 16px;
 }
 
 #map {
@@ -60,7 +118,7 @@ h2 {
   left: 50%;
   transform: translate(-50%, -50%);
   margin: 0;
-  color: #647184;
+  color: #4a5666;
   font-size: 13px;
 }
 
@@ -71,58 +129,57 @@ h2 {
 }
 
 .department:hover {
-  stroke: #173859;
+  stroke: #1c2b3a;
   stroke-width: 2;
 }
 
 /* Légende */
 
 .legend {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  width: 300px;
+  margin: 8px 0 0 100px;
   font-size: 12px;
-  color: #657185;
+  color: #4a5666;
 }
 
-.legend > span {
-  white-space: nowrap;
+.legend-title {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #1c2b3a;
 }
 
 .color-scale {
   height: 12px;
-  flex: 1;
-  border-radius: 3px;
-  background: linear-gradient(to right, #f7fbff, #c6dbef, #6baed6, #2171b5, #08306b);
+  border-radius: 0 999px 999px 0;
+  background: linear-gradient(
+    to right,
+    #f7fbff,
+    #c6dbef,
+    #6baed6,
+    #2171b5,
+    #08306b
+  );
+}
+
+.legend-values {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3px;
+}
+
+.legend-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 0;
 }
 
 .empty-square {
-  width: 11px;
-  height: 11px;
-  margin-left: 8px;
-  background: #e5e9ee;
-  border: 1px solid #ccd4dc;
-}
-
-/* Curseur temporel */
-
-.timeline {
-  margin-top: 16px;
-}
-
-#slider {
-  display: block;
-  width: 100%;
-  margin: 0 0 10px;
-  accent-color: #27629b;
-  cursor: pointer;
-}
-
-.years {
-  display: flex;
-  justify-content: space-between;
-  color: #667388;
-  font-size: 12px;
+  width: 13px;
+  height: 13px;
+  background: #cfd4da;
+  border: 1px solid #9aa3ad;
+  border-radius: 2px;
 }
 
 /* Info-bulle */
@@ -131,7 +188,7 @@ h2 {
   position: absolute;
   opacity: 0;
   pointer-events: none;
-  background: #243247;
+  background: #1c2b3a;
   color: white;
   padding: 10px 13px;
   border-radius: 5px;
@@ -142,12 +199,16 @@ h2 {
 
 @media (max-width: 550px) {
   .container {
-    padding: 14px;
+    padding: 0 14px 24px;
   }
 
-  .map-panel,
-  .timeline {
-    padding: 15px;
+  .header h1 {
+    font-size: 23px;
+  }
+
+  .legend {
+    width: 100%;
+    margin-left: 0;
   }
 
   .years {

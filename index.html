@@ -10,39 +10,17 @@
 
   <main class="container">
 
-    <!-- Carte -->
-    <section class="map-panel">
-
-      <div class="panel-title">
-        <h2>DEEE collectés par département</h2>
-        <span id="map-year">2009</span>
-      </div>
-
-      <div class="map-container">
-        <svg id="map"
-             viewBox="0 0 900 650"
-             role="img"
-             aria-label="Carte choroplèthe des départements de France">
-        </svg>
-
-        <p id="message" role="status">
-          Chargement de la carte...
-        </p>
-      </div>
-
-      <!-- Légende -->
-      <div class="legend">
-        <span id="min-value">0 t</span>
-        <div class="color-scale"></div>
-        <span id="max-value">—</span>
-        <span class="empty-square"></span>
-        <span>N/D</span>
-      </div>
-
-    </section>
+    <header class="header">
+      <h1>Collecte de DEEE en déchèterie</h1>
+      <p>Tonnages par département · France métropolitaine · 2009–2021</p>
+    </header>
 
     <!-- Navigation temporelle -->
     <section class="timeline">
+
+      <p class="year-label">
+        Année <span id="annee-label" class="year-badge">2009</span>
+      </p>
 
       <input
         id="slider"
@@ -63,6 +41,33 @@
         <span>2021</span>
       </div>
 
+    </section>
+
+    <!-- Carte -->
+    <section class="map-container">
+      <svg id="map"
+           viewBox="0 0 900 650"
+           role="img"
+           aria-label="Carte choroplèthe des départements de France">
+      </svg>
+
+      <p id="message" role="status">
+        Chargement de la carte...
+      </p>
+    </section>
+
+    <!-- Légende -->
+    <section class="legend">
+      <p class="legend-title">Tonnage (t)</p>
+      <div class="color-scale"></div>
+      <div class="legend-values">
+        <span id="min-value">—</span>
+        <span id="max-value">—</span>
+      </div>
+      <p class="legend-note">
+        <span class="empty-square"></span>
+        Absence de donnée
+      </p>
     </section>
 
   </main>

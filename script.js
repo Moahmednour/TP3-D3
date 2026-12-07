@@ -192,20 +192,25 @@ Promise.all([
           d.properties.valeursParAnnee[annee];
 
         return valeur == null
-          ? "#e5e9ee"
+          ? "#cfd4da"
           : color(valeur);
       });
 
 
     // Mettre à jour les informations affichées
 
-    d3.select("#map-year").text(annee);
+    d3.select("#annee-label").text(annee);
 
-    d3.select("#min-value")
-      .text(Math.round(min).toLocaleString("fr-FR") + " t");
+    // Remplir la piste du curseur jusqu'à l'année choisie
 
-    d3.select("#max-value")
-      .text(Math.round(max).toLocaleString("fr-FR") + " t");
+    const slider = document.getElementById("slider");
+    slider.style.setProperty(
+      "--progress",
+      (slider.value / slider.max) * 100 + "%"
+    );
+
+    d3.select("#min-value").text(Math.round(min));
+    d3.select("#max-value").text(Math.round(max));
   }
 
   d3.select("#slider").on("input", function() {
