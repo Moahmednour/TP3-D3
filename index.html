@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -9,95 +8,47 @@
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="container topbar-content">
-      <strong>TP3 · D3.js</strong>
-      <span>Université UBCL Lyon 1 - Master 2 Data Science</span>
-    </div>
-  </header>
-
   <main class="container">
 
-    <div class="introduction">
-      <p class="subtitle">Visualisation de données spatiales</p>
-      <h1>Les déchets électroniques en France</h1>
-      <p>
-        Évolution des tonnages de DEEE collectés en déchèterie,
-        par département, entre 2009 et 2021.
-      </p>
-    </div>
+    <!-- Carte -->
+    <section class="map-panel">
 
-    <div class="dashboard">
+      <div class="panel-title">
+        <h2>DEEE collectés par département</h2>
+        <span id="map-year">2009</span>
+      </div>
 
-      <!-- Carte -->
-      <section class="map-panel">
+      <div class="map-container">
+        <svg id="map"
+             viewBox="0 0 900 650"
+             role="img"
+             aria-label="Carte choroplèthe des départements de France">
+        </svg>
 
-        <div class="panel-title">
-          <h2>Carte des départements</h2>
-          <span id="map-year">2009</span>
-        </div>
-
-        <div class="map-container">
-          <svg id="map"
-               viewBox="0 0 900 650"
-               role="img"
-               aria-label="Carte choroplèthe des départements de France">
-          </svg>
-
-          <p id="message" role="status">
-            Chargement de la carte...
-          </p>
-        </div>
-
-        <!-- Légende -->
-        <div class="legend">
-          <span id="min-value">0 t</span>
-          <div class="color-scale"></div>
-          <span id="max-value">—</span>
-        </div>
-
-        <p class="legend-note">
-          <span class="empty-square"></span>
-          Gris : donnée indisponible
+        <p id="message" role="status">
+          Chargement de la carte...
         </p>
+      </div>
 
-      </section>
+      <!-- Légende -->
+      <div class="legend">
+        <span id="min-value">0 t</span>
+        <div class="color-scale"></div>
+        <span id="max-value">—</span>
+        <span class="empty-square"></span>
+        <span>N/D</span>
+      </div>
 
-      <!-- Informations -->
-      <aside class="information">
-
-        <h2>En quelques chiffres</h2>
-
-        <div class="stat">
-          <span>Tonnage total</span>
-          <strong id="total-tonnage">—</strong>
-          <small>
-            tonnes de DEEE pour l'année sélectionnée
-          </small>
-        </div>
-
-        <div class="stat">
-          <span>Départements avec données</span>
-          <strong id="departments-count">—</strong>
-        </div>
-        
-      </aside>
-    </div>
+    </section>
 
     <!-- Navigation temporelle -->
     <section class="timeline">
-
-      <div class="timeline-title">
-        <h2>Évolution dans le temps</h2>
-        <p>Année : <strong id="annee-label">2009</strong></p>
-      </div>
 
       <input
         id="slider"
         type="range"
         min="0"
         max="6"
-
         value="0"
         aria-label="Choisir une année"
       >
@@ -113,20 +64,6 @@
       </div>
 
     </section>
-
-    <footer>
-      Données :
-      <a href="https://www.data.gouv.fr/datasets/sinoe-r-tonnage-decheteries-par-type-de-dechet-et-departement"
-         target="_blank" rel="noopener">
-        ADEME / SINOE
-      </a>
-
-      · Fond de carte :
-      <a href="https://github.com/gregoiredavid/france-geojson"
-         target="_blank" rel="noopener">
-        France GeoJSON
-      </a>
-    </footer>
 
   </main>
 

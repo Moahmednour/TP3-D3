@@ -200,21 +200,12 @@ Promise.all([
     // Mettre à jour les informations affichées
 
     d3.select("#map-year").text(annee);
-    d3.select("#annee-label").text(annee);
 
     d3.select("#min-value")
       .text(Math.round(min).toLocaleString("fr-FR") + " t");
 
     d3.select("#max-value")
       .text(Math.round(max).toLocaleString("fr-FR") + " t");
-
-    const total = d3.sum(valeurs);
-
-    d3.select("#total-tonnage")
-      .text(Math.round(total).toLocaleString("fr-FR"));
-
-    d3.select("#departments-count")
-      .text(valeurs.length);
   }
 
   d3.select("#slider").on("input", function() {
